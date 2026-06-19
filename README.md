@@ -286,21 +286,11 @@ GET /reports
 
 There are also separate report endpoints for each report.
 
----
 
-## 12. GitHub Submission Notes
 
-Before submission:
 
-1. Push this whole folder to GitHub.
-2. Keep meaningful commits. A suggested commit plan is inside `docs/commit_plan.md`.
-3. Add screenshots of the frontend and Swagger API page inside `docs/screenshots/`.
-4. Add your GitHub link to the Forms link together with your DataCamp certificates and report.
 
----
-
-## 13. Why I Designed It This Way
+## 12. Why I Designed It This Way
 
 I used FastAPI because it is simple to understand, fast to develop, and it automatically gives Swagger documentation. PostgreSQL is used in Docker because the project needs an SQL database, while SQLite is still supported for quick local testing. I kept the frontend simple because the main purpose of the project is the library business logic, database operations, authentication, and REST API.
 
-The project is intentionally written in a clear student style so that the logic can be explained during evaluation.
