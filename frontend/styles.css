@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #222;
+}
+
+header {
+    background: #263238;
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.auth-grid,
+#appSection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.app-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input {
+    width: calc(100% - 22px);
+}
+
+button {
+    background: #1565c0;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+button:disabled {
+    background: #90a4ae;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #455a64;
+}
+
+button.secondary:hover {
+    background: #263238;
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+}
+
+.row input {
+    flex: 1;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+#books {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.book, .history-item {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 12px;
+    background: #fafafa;
+}
+
+.book h3 {
+    margin: 0 0 6px 0;
+}
+
+.small, .hint {
+    font-size: 13px;
+    color: #666;
+}
+
+.message {
+    min-height: 20px;
+    font-weight: bold;
+}
+
+.message.success {
+    color: #1b5e20;
+}
+
+.message.error {
+    color: #b71c1c;
+}
+
+.empty {
+    color: #666;
+    font-style: italic;
+}
+
+pre {
+    background: #111;
+    color: #e8e8e8;
+    padding: 12px;
+    overflow: auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    .auth-grid,
+    #appSection,
+    .grid,
+    #books {
+        grid-template-columns: 1fr;
+    }
+
+    .row,
+    .app-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

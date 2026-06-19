@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>Library Management System</h1>
+        <p>WEX 328 Phase 2 - Python FastAPI Project</p>
+    </header>
+
+    <main>
+        <section id="authSection" class="auth-grid">
+            <section class="card">
+                <h2>Login</h2>
+                <p class="hint">Use the admin account below or register a student account.</p>
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" placeholder="Email" value="admin@librarysystem.com" />
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" placeholder="Password" value="Admin123!" />
+                <button onclick="login()">Login</button>
+                <p id="loginMessage" class="message"></p>
+            </section>
+
+            <section class="card">
+                <h2>Student Registration</h2>
+                <p class="hint">Students can create an account and then borrow or reserve books.</p>
+                <label for="regName">Full name</label>
+                <input id="regName" placeholder="Full name" />
+                <label for="regEmail">Email</label>
+                <input id="regEmail" type="email" placeholder="Email" />
+                <label for="regPassword">Password</label>
+                <input id="regPassword" type="password" placeholder="Password" />
+                <button onclick="registerStudent()">Register</button>
+                <p id="registerMessage" class="message"></p>
+            </section>
+        </section>
+
+        <section id="appSection" class="hidden">
+            <section class="card wide app-toolbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p id="userInfo" class="hint">Logged in.</p>
+                </div>
+                <div class="toolbar-actions">
+                    <button onclick="loadBooks()">Refresh Books</button>
+                    <button class="secondary" onclick="logout()">Logout</button>
+                </div>
+            </section>
+
+            <section class="card wide">
+                <h2>Book Search</h2>
+                <div class="row">
+                    <input id="searchText" placeholder="Search by title, ISBN, author, or publisher" />
+                    <button onclick="loadBooks()">Search</button>
+                </div>
+                <p id="bookMessage" class="message"></p>
+                <div id="books"></div>
+            </section>
+
+            <section class="card wide staffOnly">
+                <h2>Import Books <span class="small">Admin/Librarian only</span></h2>
+                <p class="hint">Upload CSV or Excel. Kaggle columns like ISBN, Book-Title, Book-Author, Year-Of-Publication and Publisher are accepted.</p>
+                <input id="importFile" type="file" accept=".csv,.xlsx,.xls" />
+                <button id="importButton" onclick="importBooks()">Import Books</button>
+                <p id="importMessage" class="message"></p>
+            </section>
+
+            <section class="card wide staffOnly">
+                <h2>Add Book <span class="small">Admin/Librarian only</span></h2>
+                <div class="grid">
+                    <div>
+                        <label for="newIsbn">ISBN</label>
+                        <input id="newIsbn" placeholder="ISBN" />
+                    </div>
+                    <div>
+                        <label for="newTitle">Title</label>
+                        <input id="newTitle" placeholder="Title" />
+                    </div>
+                    <div>
+                        <label for="newAuthor">Author</label>
+                        <input id="newAuthor" placeholder="Author" />
+                    </div>
+                    <div>
+                        <label for="newPublisher">Publisher</label>
+                        <input id="newPublisher" placeholder="Publisher" />
+                    </div>
+                    <div>
+                        <label for="newYear">Publication year</label>
+                        <input id="newYear" type="number" placeholder="Publication year" />
+                    </div>
+                    <div>
+                        <label for="newCopies">Total copies</label>
+                        <input id="newCopies" type="number" placeholder="Total copies" value="1" min="1" />
+                    </div>
+                </div>
+                <button onclick="addBook()">Add Book</button>
+                <p id="addBookMessage" class="message"></p>
+            </section>
+
+            <section class="card wide">
+                <h2>My Borrowing History</h2>
+                <button onclick="loadHistory()">Load My History</button>
+                <div id="history"></div>
+            </section>
+
+            <section class="card wide staffOnly">
+                <h2>Reports <span class="small">Admin/Librarian only</span></h2>
+                <button onclick="loadReports()">Load Reports</button>
+                <pre id="reports"></pre>
+            </section>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
